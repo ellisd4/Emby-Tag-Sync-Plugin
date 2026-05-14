@@ -50,7 +50,7 @@ namespace EmbyTags.Api
                 var config = Plugin.Instance?.Configuration;
                 if (config != null)
                 {
-                    _logger.Info($"Sonarr URL: {config.SonarrApiUrl}");
+                    _logger.Info($"Sonarr configured: {!string.IsNullOrWhiteSpace(config.SonarrApiUrl)}");
                     _logger.Info($"API Key configured: {!string.IsNullOrWhiteSpace(config.SonarrApiKey)}");
                 }
                 
@@ -93,7 +93,6 @@ namespace EmbyTags.Api
                     return new { Success = false, ErrorMessage = "Plugin not configured" };
                 }
                 
-                _logger.Info($"Sonarr URL: {config.SonarrApiUrl}");
                 _logger.Info($"Tag Prefix: {config.TagPrefix}");
                 _logger.Info($"Overwrite Mode: {config.OverwriteExistingTags}");
                 _logger.Info($"Dry Run Mode: {request.DryRun}");

@@ -41,38 +41,29 @@ namespace EmbyTags.Services
 
                 // Remove trailing /api/v3 if present, we'll add it ourselves
                 var baseUrl = config.SonarrApiUrl.TrimEnd('/');
-                _logger.Info($"[DEBUG] Original URL: '{config.SonarrApiUrl}'");
-                _logger.Info($"[DEBUG] Base URL after trim: '{baseUrl}'");
                 
                 if (baseUrl.EndsWith("/api/v3", StringComparison.OrdinalIgnoreCase))
                 {
                     baseUrl = baseUrl.Substring(0, baseUrl.Length - 7);
-                    _logger.Info($"[DEBUG] Stripped /api/v3 suffix, new base: '{baseUrl}'");
                 }
 
                 var finalUrl = $"{baseUrl}/api/v3/system/status";
-                _logger.Info($"[DEBUG] Final URL to test: '{finalUrl}'");
-                _logger.Info($"[DEBUG] API Key (first 10 chars): '{config.SonarrApiKey.Substring(0, Math.Min(10, config.SonarrApiKey.Length))}...'");
 
                 var request = new HttpRequestMessage(HttpMethod.Get, finalUrl);
                 request.Headers.Add("X-Api-Key", config.SonarrApiKey);
 
-                _logger.Info($"Testing Sonarr connection to: {finalUrl}");
+                _logger.Info("Testing Sonarr connection");
 
                 var response = await _httpClient.SendAsync(request);
-                var responseBody = await response.Content.ReadAsStringAsync();
-                
-                _logger.Info($"[DEBUG] Response StatusCode: {response.StatusCode}");
-                _logger.Info($"[DEBUG] Response Body: {responseBody}");
                 
                 if (response.IsSuccessStatusCode)
                 {
-                    _logger.Info($"Successfully connected to Sonarr API. Response: {responseBody}");
+                    _logger.Info("Successfully connected to Sonarr API");
                     return true;
                 }
                 else
                 {
-                    _logger.Error($"Failed to connect to Sonarr API: {response.StatusCode} - {response.ReasonPhrase}. Body: {responseBody}");
+                    _logger.Error($"Failed to connect to Sonarr API: {response.StatusCode} - {response.ReasonPhrase}");
                     return false;
                 }
             }
