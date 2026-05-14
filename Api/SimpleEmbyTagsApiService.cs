@@ -92,8 +92,16 @@ namespace EmbyTags.Api
                     _logger.Error("Plugin configuration is null");
                     return new { Success = false, ErrorMessage = "Plugin not configured" };
                 }
+
+                var tagPrefix = config.TagPrefix ?? string.Empty;
+                if (config.OverwriteExistingTags && string.IsNullOrWhiteSpace(tagPrefix))
+                {
+                    const string errorMessage = "Tag Prefix is required when Overwrite Existing Tags is enabled.";
+                    _logger.Error(errorMessage);
+                    return new { Success = false, ErrorMessage = errorMessage };
+                }
                 
-                _logger.Info($"Tag Prefix: {config.TagPrefix}");
+                _logger.Info($"Tag Prefix: {tagPrefix}");
                 _logger.Info($"Overwrite Mode: {config.OverwriteExistingTags}");
                 _logger.Info($"Dry Run Mode: {request.DryRun}");
                 
@@ -156,13 +164,13 @@ namespace EmbyTags.Api
                     {
                         if (tagMap.TryGetValue(tagId, out var tagLabel))
                         {
-                            return $"{config.TagPrefix}{tagLabel}";
+                            return $"{tagPrefix}{tagLabel}";
                         }
                         return null;
                     }).Where(t => t != null).ToList() ?? new List<string>();
                     
                     var currentTags = embyShow.Tags?.ToList() ?? new List<string>();
-                    var prefixedTags = currentTags.Where(t => t.StartsWith(config.TagPrefix, StringComparison.OrdinalIgnoreCase)).ToList();
+                    var prefixedTags = currentTags.Where(t => t.StartsWith(tagPrefix, StringComparison.OrdinalIgnoreCase)).ToList();
                     
                     if (config.OverwriteExistingTags)
                     {

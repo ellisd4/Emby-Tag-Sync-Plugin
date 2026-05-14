@@ -35,7 +35,7 @@ An Emby Server plugin that synchronizes tags between Emby and Sonarr for TV show
 - **Sonarr API Key**: Your Sonarr API key (found in Sonarr Settings > General)
 
 ### Optional Settings
-- **Tag Prefix**: Prefix added to Sonarr tags in Emby (default: `sonarr-`)
+- **Tag Prefix**: Optional prefix added to Sonarr tags in Emby. Leave blank to use the Sonarr tag directly.
 - **Sync Interval**: How often to automatically sync (1-168 hours)
 - **Auto Sync**: Enable automatic synchronization
 - **Overwrite Existing Tags**: Replace all tags instead of merging
@@ -50,8 +50,10 @@ An Emby Server plugin that synchronizes tags between Emby and Sonarr for TV show
    - TVDB ID (primary)
    - TMDB ID (secondary)
    - IMDB ID (fallback)
-4. **Tag Processing**: Converts Sonarr tag IDs to names and applies the configured prefix
+4. **Tag Processing**: Converts Sonarr tag IDs to names and applies the configured prefix when one is set
 5. **Synchronization**: Updates Emby series tags based on configuration settings
+
+When **Overwrite Existing Tags** is enabled, **Tag Prefix** must not be empty. This prevents the sync from treating every existing Emby tag as managed by the plugin.
 
 ## API Endpoints
 
